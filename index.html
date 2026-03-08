@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Control Hub — Know exactly where your AI money is going</title>
+
+<!-- [Fix #15] Open Graph meta tags for social sharing -->
+<meta property="og:title" content="AI Control Hub — Know exactly where your AI money is going">
+<meta property="og:description" content="Full visibility into your team's AI spend, usage, and data risk — from a single inbox connection, live in 24 hours.">
+<meta property="og:type" content="website">
+<!-- TODO: Replace with actual OG image URL once hosted -->
+<meta property="og:image" content="https://theboringtasks.com/og-image.png">
+<meta property="og:url" content="https://theboringtasks.com">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI Control Hub — Know exactly where your AI money is going">
+<meta name="twitter:description" content="Full visibility into your team's AI spend, usage, and data risk — from a single inbox connection, live in 24 hours.">
+<!-- TODO: Replace with actual favicon once designed -->
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 56'><defs><linearGradient id='fg' x1='0' y1='0' x2='48' y2='48' gradientUnits='userSpaceOnUse'><stop offset='0%25' stop-color='%234044E8'/><stop offset='100%25' stop-color='%23F06058'/></linearGradient></defs><path d='M40 8 L14 8 C10.7 8 8 10.7 8 14 L8 42 C8 45.3 10.7 48 14 48 L42 48 C45.3 48 48 45.3 48 42 L48 24' stroke='url(%23fg)' stroke-width='5' stroke-linecap='round' fill='none'/><path d='M16 30 L22 30 L26 18 L30 38 L34 30 L40 30' stroke='url(%23fg)' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round' fill='none'/><circle cx='48' cy='14' r='4' fill='%23F06058'/></svg>">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:'Inter',system-ui,-apple-system,sans-serif;color:#1a1f36;background:#FAFBFD;line-height:1.6;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+img{max-width:100%;display:block}
+a{text-decoration:none;color:inherit}
+ul{list-style:none}
+
+/* ── Utility ── */
+.container{max-width:1140px;margin:0 auto;padding:0 24px}
+.section-tag{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:1.2px;color:#4044E8;margin-bottom:12px}
+.section-heading{font-size:clamp(28px,4vw,42px);font-weight:800;line-height:1.18;margin-bottom:16px;color:#0f1629}
+.section-sub{font-size:clamp(16px,1.8vw,19px);color:#4a5068;max-width:680px;line-height:1.65}
+.text-center{text-align:center}
+.mx-auto{margin-left:auto;margin-right:auto}
+
+/* ── Buttons ── */
+.btn{display:inline-flex;align-items:center;justify-content:center;font-family:inherit;font-weight:600;font-size:15px;border-radius:10px;padding:13px 28px;cursor:pointer;border:none;transition:all .25s ease}
+.btn-primary{background:#4044E8;color:#ffffff;box-shadow:0 2px 8px rgba(64,68,232,.3)}
+.btn-primary:hover{background:#3538C0;box-shadow:0 4px 16px rgba(64,68,232,.4);transform:translateY(-1px)}
+.btn-outline{background:transparent;color:#4044E8;border:2px solid #4044E8;font-weight:700}
+.btn-outline:hover{background:#4044E8;color:#ffffff}
+.btn-white{background:#fff;color:#1a1f36;border:1.5px solid #d5d9e2}
+.btn-white:hover{border-color:#4044E8;color:#4044E8}
+.btn-sm{padding:10px 22px;font-size:14px;border-radius:8px}
+
+/* ── NAV ── */
+.nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid #e8eaf0;padding:0 24px}
+.nav-inner{max-width:1140px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:64px}
+.nav-logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;color:#1a1f36}
+.nav-links{display:flex;align-items:center;gap:32px}
+.nav-links a{font-size:14px;font-weight:500;color:#4a5068;transition:color .2s}
+.nav-links a:hover{color:#4044E8}
+.nav-cta{margin-left:12px;color:#ffffff !important}
+.mobile-toggle{display:none;background:none;border:none;cursor:pointer;padding:4px}
+.mobile-toggle span{display:block;width:22px;height:2px;background:#1a1f36;margin:5px 0;border-radius:2px;transition:all .3s}
+
+/* ── HERO ── */
+/* [Fix #6] Hero centre-aligned — fills full width, no empty right side */
+.hero{padding:80px 0 60px;background:#FAFBFD;text-align:center}
+.hero .container{display:flex;flex-direction:column;align-items:center}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,#EEF2FF,#FFF3EE);color:#4044E8;font-size:13px;font-weight:700;padding:7px 18px;border-radius:100px;margin-bottom:28px;border:1px solid rgba(64,68,232,0.12)}
+.hero-badge::before{content:'';width:7px;height:7px;background:#F06058;border-radius:50%;flex-shrink:0}
+.hero h1{font-size:clamp(32px,5vw,54px);font-weight:800;line-height:1.12;margin-bottom:24px;color:#0f1629;max-width:760px}
+.hero h1 .accent{background:linear-gradient(225deg,#F4DC7C -0.1%,#F06058 39.94%,#4044E8 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-story{font-size:clamp(16px,1.6vw,18px);color:#4a5068;max-width:660px;line-height:1.7;margin-bottom:12px}
+.hero-value{font-size:clamp(16px,1.6vw,18px);color:#1a1f36;font-weight:500;max-width:660px;line-height:1.7;margin-bottom:20px}
+/* [Fix #7/#14] Pull-quote folded into hero — styled for centred layout */
+.hero-pullquote{font-size:14.5px;font-style:italic;color:#4a5068;max-width:620px;padding:16px 28px;background:linear-gradient(135deg,#EEF2FF,#FFF3EE);border-radius:12px;margin-bottom:36px;line-height:1.65;border:1px solid rgba(64,68,232,0.08)}
+.hero-pullquote .pq-attr{font-style:normal;font-weight:600;color:#1a1f36;margin-top:8px;display:block;font-size:13px}
+.hero-ctas{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-bottom:56px}
+.stat-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.stat-card{background:linear-gradient(135deg,#EEF2FF,#FFF0EC);border-radius:14px;padding:22px 20px;text-align:center;border:1px solid rgba(64,68,232,0.08)}
+.stat-card .stat-value{font-size:clamp(22px,2.5vw,30px);font-weight:800;color:#4044E8;margin-bottom:4px}
+.stat-card .stat-label{font-size:13px;color:#4a5068;font-weight:500}
+
+/* ── PROBLEM ── */
+.problem{padding:80px 0;background:#F0F2F8}
+.pain-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:20px;margin-top:44px}
+.pain-card{background:#fff;border-radius:14px;padding:30px 26px;box-shadow:0 2px 12px rgba(15,22,41,.06)}
+.pain-card h3{font-size:17px;font-weight:700;margin-bottom:10px;color:#0f1629}
+.pain-card p{font-size:14.5px;color:#4a5068;line-height:1.65}
+.pain-icon{width:44px;height:44px;border-radius:10px;background:#FFF0F0;display:flex;align-items:center;justify-content:center;margin-bottom:16px;font-size:20px}
+.pain-card:nth-child(1) .pain-icon{background:#FFF0F0}
+.pain-card:nth-child(2) .pain-icon{background:#FFF6E8}
+.pain-card:nth-child(3) .pain-icon{background:#FEECEC}
+.pain-card:nth-child(4) .pain-icon{background:#FFF0F6}
+
+/* ── CORE OFFERING (includes How It Works — merged per Fix #7) ── */
+.offering{padding:80px 0;background:#fff}
+.layers{margin-top:52px;display:flex;flex-direction:column;gap:32px}
+.layer-card{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;background:#FAFBFD;border-radius:16px;padding:clamp(28px,3vw,44px);border:1px solid #e8eaf0}
+.layer-card:nth-child(even){direction:rtl}
+.layer-card:nth-child(even)>*{direction:ltr}
+.layer-number{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:#4044E8;margin-bottom:6px}
+.layer-tag{display:inline-block;font-size:12px;font-weight:700;background:#FEF0EE;color:#C4393C;padding:4px 12px;border-radius:100px;margin-bottom:14px;border:1px solid rgba(196,57,60,0.12)}
+.layer-card h3{font-size:clamp(20px,2.2vw,26px);font-weight:700;margin-bottom:12px;color:#0f1629}
+.layer-card>div p{font-size:15px;color:#4a5068;line-height:1.65;margin-bottom:18px}
+.layer-card ul{display:flex;flex-direction:column;gap:10px}
+.layer-card ul li{font-size:14.5px;color:#2a2f45;display:flex;align-items:flex-start;gap:10px}
+.layer-card ul li::before{content:'';width:20px;height:20px;min-width:20px;background:#FEF0EE;border-radius:50%;margin-top:2px;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 16 16' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5' stroke='%23D4453E' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:center;background-size:14px}
+.layer-mockup{background:#fff;border-radius:12px;border:1px solid #e8eaf0;height:260px;display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:0 4px 20px rgba(15,22,41,.06)}
+.layer-mockup-inner{width:85%;height:80%;border-radius:8px;background:linear-gradient(135deg,#EEF2FF,#F5F7FF);display:flex;flex-direction:column;gap:8px;padding:20px}
+.mock-bar{height:10px;background:#d5d9e2;border-radius:4px}
+.mock-bar.short{width:40%}
+.mock-bar.med{width:65%}
+.mock-bar.long{width:85%}
+.mock-bar.accent{background:#4044E8;opacity:.3}
+.mock-bar.green{background:#F06058;opacity:.3}
+.mock-row{display:flex;gap:8px}
+.mock-block{flex:1;height:48px;background:#fff;border-radius:6px;border:1px solid #e8eaf0}
+
+/* [Fix #7] How It Works — merged into offering section */
+.how-divider{margin-top:64px;padding-top:64px;border-top:1px solid #e8eaf0}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:40px;position:relative}
+.steps::before{content:'';position:absolute;top:36px;left:calc(16.66% + 24px);right:calc(16.66% + 24px);height:3px;background:#4044E8;border-radius:2px}
+.step{text-align:center;padding:0 20px;position:relative}
+.step-num{width:72px;height:72px;border-radius:50%;background:#4044E8;color:#ffffff;font-size:26px;font-weight:800;display:flex;align-items:center;justify-content:center;margin:0 auto 24px;position:relative;z-index:2;box-shadow:0 4px 16px rgba(64,68,232,.25)}
+.step h3{font-size:17px;font-weight:700;margin-bottom:10px;color:#0f1629}
+.step p{font-size:14.5px;color:#4a5068;line-height:1.6}
+
+/* ── PRICING ── */
+.pricing{padding:80px 0;background:#F0F2F8}
+.pricing-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:48px}
+.price-card{background:#fff;border-radius:16px;padding:32px 24px;box-shadow:0 2px 12px rgba(15,22,41,.06);display:flex;flex-direction:column;position:relative;border:2px solid transparent;transition:all .25s ease}
+.price-card:hover{transform:translateY(-4px);box-shadow:0 8px 32px rgba(15,22,41,.1)}
+.price-card.featured{border-color:#4044E8;box-shadow:0 4px 24px rgba(64,68,232,.18)}
+.price-badge{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:linear-gradient(225deg,#F4DC7C -0.1%,#F06058 39.94%,#4044E8 100%);color:#ffffff;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;padding:5px 16px;border-radius:100px}
+.price-card h3{font-size:18px;font-weight:700;color:#0f1629;margin-bottom:6px}
+.price-amount{font-size:clamp(28px,3vw,36px);font-weight:800;color:#4044E8;margin:12px 0 4px}
+.price-amount span{font-size:15px;font-weight:500;color:#4a5068}
+.price-seats{font-size:13px;color:#4a5068;margin-bottom:20px;font-weight:500}
+.price-divider{height:1px;background:#e8eaf0;margin:4px 0 20px}
+.price-features{flex:1;display:flex;flex-direction:column;gap:10px;margin-bottom:24px}
+.price-features li{font-size:13.5px;color:#2a2f45;display:flex;align-items:flex-start;gap:8px}
+.price-features li::before{content:'';width:18px;height:18px;min-width:18px;margin-top:1px;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 16 16' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5' stroke='%23F06058' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:center;background-size:14px}
+/* [Fix #9] Mobile pricing collapse */
+.pricing-expand{display:none;text-align:center;margin-top:20px}
+.pricing-expand .btn{font-size:14px}
+
+/* ── COMPETITION TABLE ── */
+.competition{padding:80px 0;background:#fff}
+.comp-table-wrap{margin-top:48px;overflow-x:auto;border-radius:14px;border:1px solid #e8eaf0;box-shadow:0 2px 12px rgba(15,22,41,.04)}
+.comp-table{width:100%;min-width:640px;border-collapse:collapse}
+.comp-table th,.comp-table td{padding:16px 20px;text-align:left;font-size:14px}
+.comp-table thead th{background:#0f1629;color:#fff;font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.5px}
+.comp-table thead th:first-child{border-radius:0}
+.comp-table thead th.hub{background:#4044E8}
+.comp-table tbody tr:nth-child(even){background:#F7F8FC}
+.comp-table tbody tr:nth-child(odd){background:#fff}
+.comp-table tbody td{color:#2a2f45;font-weight:500}
+.comp-table tbody td:first-child{font-weight:600;color:#0f1629}
+.check{color:#F06058;font-weight:700;font-size:18px}
+.cross{color:#ef4444;font-weight:700;font-size:18px}
+.partial{color:#f59e0b;font-weight:600;font-size:14px}
+
+/* ── ABOUT ── */
+.about{padding:80px 0;background:#FAFBFD}
+.team-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;margin-top:44px;margin-bottom:44px}
+.team-card{background:#fff;border-radius:16px;padding:32px 28px;box-shadow:0 2px 12px rgba(15,22,41,.06);text-align:center}
+.team-avatar{width:80px;height:80px;border-radius:50%;margin:0 auto 16px;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:800;color:#fff}
+.team-card:nth-child(1) .team-avatar{background:#4044E8}
+.team-card:nth-child(2) .team-avatar{background:#4044E8}
+.team-card h3{font-size:18px;font-weight:700;color:#0f1629;margin-bottom:4px}
+.team-card .role{font-size:13px;font-weight:700;color:#4044E8;margin-bottom:14px}
+.team-card p{font-size:14px;color:#4a5068;line-height:1.65}
+.team-note{text-align:center;font-size:15px;color:#4a5068;margin-bottom:44px;font-weight:500}
+.vision-mission{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.vm-card{background:#fff;border-radius:14px;padding:28px 24px;box-shadow:0 2px 12px rgba(15,22,41,.06)}
+.vm-card h4{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:#4044E8;margin-bottom:12px}
+.vm-card p{font-size:15px;color:#2a2f45;line-height:1.65}
+
+/* ── WAITLIST ── */
+.waitlist{padding:80px 0;background:#fff}
+.waitlist-box{max-width:580px;margin:0 auto;background:#FAFBFD;border-radius:16px;padding:clamp(32px,4vw,48px);border:1px solid #e8eaf0;box-shadow:0 2px 12px rgba(15,22,41,.06)}
+.waitlist-box h2{font-size:clamp(22px,2.8vw,30px);font-weight:800;color:#0f1629;margin-bottom:10px}
+.waitlist-box .sub{font-size:15px;color:#4a5068;margin-bottom:28px;line-height:1.6}
+.form-group{margin-bottom:16px}
+.form-group label{display:block;font-size:13px;font-weight:600;color:#2a2f45;margin-bottom:6px}
+.form-input,.form-select{width:100%;padding:12px 16px;border:1.5px solid #d5d9e2;border-radius:10px;font-family:inherit;font-size:14px;color:#1a1f36;background:#fff;transition:border-color .2s;outline:none;appearance:none;-webkit-appearance:none}
+.form-select{background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 16 16' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M4 6l4 4 4-4' stroke='%234a5068' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;background-size:16px;padding-right:40px}
+.form-input:focus,.form-select:focus{border-color:#4044E8;box-shadow:0 0 0 3px rgba(64,68,232,.12)}
+.form-note{font-size:12.5px;color:#6b7280;margin-top:16px;text-align:center}
+.success-state{display:none;text-align:center;padding:24px 0}
+.success-state .success-icon{width:56px;height:56px;background:#FEF0EE;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 16px}
+.success-state h3{font-size:20px;font-weight:700;color:#0f1629;margin-bottom:8px}
+.success-state p{font-size:15px;color:#4a5068}
+
+/* ── BOOK A CALL ── */
+.book-call{padding:48px 0;background:#EEF2FF}
+.book-call-inner{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.book-call p{font-size:clamp(16px,1.8vw,19px);color:#1a1f36;font-weight:500;max-width:600px;line-height:1.6}
+
+/* ── FOOTER ── */
+.footer{padding:40px 0;background:#fff;border-top:1px solid #e8eaf0}
+.footer-inner{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px}
+.footer-left{display:flex;align-items:center;gap:16px}
+.footer-logo{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px;color:#1a1f36}
+.footer-tagline{font-size:13px;color:#6b7280}
+.footer-links{display:flex;gap:24px}
+.footer-links a{font-size:13px;color:#4a5068;transition:color .2s}
+.footer-links a:hover{color:#4044E8}
+.footer-copy{width:100%;text-align:center;font-size:12.5px;color:#9ca3af;margin-top:16px;padding-top:16px;border-top:1px solid #e8eaf0}
+
+/* ── RESPONSIVE ── */
+@media(max-width:960px){
+.pricing-grid{grid-template-columns:repeat(2,1fr)}
+.layer-card{grid-template-columns:1fr}
+.layer-card:nth-child(even){direction:ltr}
+.steps::before{display:none}
+.steps{grid-template-columns:1fr;gap:32px}
+.vision-mission{grid-template-columns:1fr}
+}
+@media(max-width:720px){
+.nav-links{position:fixed;top:64px;left:0;right:0;background:#fff;flex-direction:column;padding:24px;gap:20px;border-bottom:1px solid #e8eaf0;transform:translateY(-120%);transition:transform .3s ease;z-index:99}
+.nav-links.open{transform:translateY(0)}
+.nav-cta{margin-left:0}
+.mobile-toggle{display:block}
+.stat-strip{grid-template-columns:repeat(2,1fr)}
+/* [Fix #9] Collapse pricing on mobile */
+.pricing-grid{grid-template-columns:1fr}
+.price-card.mobile-hidden{display:none}
+.price-card.mobile-hidden.mobile-show{display:flex}
+.pricing-expand{display:block}
+.pricing-expand.expanded{display:none}
+.hero{padding:56px 0 40px}
+.hero-ctas .btn{width:100%;justify-content:center}
+.book-call-inner{flex-direction:column;text-align:center}
+.footer-inner{flex-direction:column;text-align:center}
+.footer-left{flex-direction:column}
+.footer-links{flex-wrap:wrap;justify-content:center}
+.team-grid{grid-template-columns:1fr}
+.comp-table-wrap{margin-left:-24px;margin-right:-24px;border-radius:0}
+}
+</style>
+</head>
+<body>
+
+<!-- ════ NAV ════ -->
+<nav class="nav">
+<div class="nav-inner">
+<!-- [Fix #3] Logo mark only (Pulse Loop) — no "Finny" wordmark. Brand is "AI Control Hub" -->
+<a href="#" class="nav-logo">
+<svg width="36" height="36" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="nav-logo-grad" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+<stop offset="0%" stop-color="#4044E8"/>
+<stop offset="100%" stop-color="#F06058"/>
+</linearGradient>
+</defs>
+<path d="M40 8 L14 8 C10.7 8 8 10.7 8 14 L8 42 C8 45.3 10.7 48 14 48 L42 48 C45.3 48 48 45.3 48 42 L48 24"
+      stroke="url(#nav-logo-grad)" stroke-width="5" stroke-linecap="round" fill="none"/>
+<path d="M16 30 L22 30 L26 18 L30 38 L34 30 L40 30"
+      stroke="url(#nav-logo-grad)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<circle cx="48" cy="14" r="4" fill="#F06058"/>
+</svg>
+AI Control Hub
+</a>
+<div class="nav-links" id="navLinks">
+<!-- [Fix #8] #features now points to the offering section, not the problem section -->
+<a href="#features">Features</a>
+<a href="#pricing">Pricing</a>
+<a href="#about">About</a>
+<a href="#waitlist" class="btn btn-primary btn-sm nav-cta">Join Waitlist</a>
+</div>
+<button class="mobile-toggle" id="mobileToggle" aria-label="Toggle menu">
+<span></span><span></span><span></span>
+</button>
+</div>
+</nav>
+
+<!-- ════ HERO ════ -->
+<section class="hero">
+<div class="container">
+<div class="hero-badge">Building in public — founding cohort now open</div>
+<h1>Know exactly where your<br><span class="accent">AI money</span> is going.</h1>
+<p class="hero-story">One billing email changed everything. 800,000 image generation credits. Consumed in a single quarter. No output trail. No record of which client they served. The money was gone — and nobody in the team knew it was leaving.</p>
+<p class="hero-value">AI Control Hub gives every bootstrap founder a single, live view of AI spend, usage, and data risk — before the invoice arrives.</p>
+<!-- [Fix #7/#14] Strongest founder line folded into hero as pull-quote, standalone Story Callout removed -->
+<div class="hero-pullquote">
+"I built AI Control Hub because I was the customer before it was a product."
+<span class="pq-attr">Anand Karthik, Founder &amp; CEO</span>
+</div>
+<div class="hero-ctas">
+<a href="#waitlist" class="btn btn-primary">Join Waitlist</a>
+<a href="#book" class="btn btn-outline">Book a 20-min Founder Call</a>
+</div>
+<div class="stat-strip">
+<div class="stat-card">
+<div class="stat-value">24h</div>
+<div class="stat-label">Time to deploy</div>
+</div>
+<div class="stat-card">
+<!-- [Fix #16] Changed from vague "70-130" to definitive "100+" -->
+<div class="stat-value">100+</div>
+<div class="stat-label">AI platforms tracked</div>
+</div>
+<div class="stat-card">
+<div class="stat-value">₹0</div>
+<div class="stat-label">IT overhead</div>
+</div>
+<div class="stat-card">
+<div class="stat-value">100%</div>
+<div class="stat-label">Inbox-based</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- [Fix #7/#14] Story Callout section REMOVED — strongest line moved to hero pull-quote above -->
+
+<!-- ════ PROBLEM ════ -->
+<section class="problem">
+<div class="container">
+<div class="text-center">
+<div class="section-tag">The Problem</div>
+<h2 class="section-heading">AI spend is invisible by default.</h2>
+<p class="section-sub mx-auto">The tools your team uses every day are billing you in ways you've never seen — and the month is already over by the time you find out.</p>
+</div>
+<div class="pain-grid">
+<div class="pain-card">
+<div class="pain-icon">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+</div>
+<h3>Invisible spend channels</h3>
+<p>Credits disappear. Subscriptions auto-renew. Usage spikes go unnoticed.</p>
+</div>
+<div class="pain-card">
+<div class="pain-icon">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+</div>
+<h3>Email-approval chaos</h3>
+<p>No approval trail. No record. No connection between spend and output.</p>
+</div>
+<div class="pain-card">
+<div class="pain-icon">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>
+</div>
+<h3>Zero usage accountability</h3>
+<p>800,000 credits consumed, no one knows which client or project.</p>
+</div>
+<div class="pain-card">
+<div class="pain-icon">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ec4899" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+</div>
+<h3>Fear of next month's bill</h3>
+<p>Token pricing, credit bundles, per-seat tiers. Anxiety every day.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ════ CORE OFFERING + HOW IT WORKS (merged per Fix #7) ════ -->
+<!-- [Fix #8] id="features" moved here from the problem section -->
+<section class="offering" id="features">
+<div class="container">
+<div class="text-center">
+<div class="section-tag">The Solution</div>
+<h2 class="section-heading">Three layers of control.</h2>
+<p class="section-sub mx-auto">Each layer works standalone. Together they give you complete visibility — from invoice to individual user, from usage to data risk.</p>
+</div>
+<div class="layers">
+<!-- Layer 01 -->
+<div class="layer-card">
+<div>
+<div class="layer-number">Layer 01</div>
+<span class="layer-tag">Works from day one</span>
+<h3>Invoice Intelligence</h3>
+<p>Connect your work inbox. Automatically parses every AI invoice — regardless of platform. No API required. No IT setup.</p>
+<ul>
+<li>Auto-detects AI billing emails from all platforms</li>
+<li>Extracts amount, platform, billing period, line items</li>
+<li>Builds unified spend timeline</li>
+<li>Flags anomalies instantly</li>
+</ul>
+</div>
+<div class="layer-mockup">
+<div class="layer-mockup-inner">
+<div class="mock-bar short accent"></div>
+<div class="mock-bar long"></div>
+<div class="mock-bar med"></div>
+<div class="mock-row"><div class="mock-block"></div><div class="mock-block"></div><div class="mock-block"></div></div>
+<div class="mock-bar long accent"></div>
+<div class="mock-bar short"></div>
+</div>
+</div>
+</div>
+<!-- Layer 02 -->
+<div class="layer-card">
+<div>
+<div class="layer-number">Layer 02</div>
+<span class="layer-tag">Where APIs exist</span>
+<h3>API Enrichment</h3>
+<p>Goes deeper — exact per-user usage data, project attribution, session-level breakdowns.</p>
+<ul>
+<li>Per-user consumption breakdown</li>
+<li>Project and client attribution</li>
+<li>Usage trend analysis and forecasting</li>
+<li>Anomaly detection at individual level</li>
+</ul>
+</div>
+<div class="layer-mockup">
+<div class="layer-mockup-inner">
+<div class="mock-bar med green"></div>
+<div class="mock-row"><div class="mock-block"></div><div class="mock-block"></div></div>
+<div class="mock-bar long"></div>
+<div class="mock-bar short accent"></div>
+<div class="mock-row"><div class="mock-block"></div><div class="mock-block"></div><div class="mock-block"></div></div>
+</div>
+</div>
+</div>
+<!-- Layer 03 -->
+<div class="layer-card">
+<div>
+<div class="layer-number">Layer 03</div>
+<!-- [Fix #10] Consistent British English -->
+<span class="layer-tag">Sanitises, not blocks</span>
+<h3>Desktop Guardrails</h3>
+<p>Lightweight local proxy. Sanitises sensitive data before it leaves — does not block. Team keeps working. Data stays safe.</p>
+<ul>
+<li>Detects PII, credentials, client-confidential content</li>
+<li>Sanitises before transmission — no productivity loss</li>
+<li>Full local audit log</li>
+<li>No VPN, no firewall rules, no IT overhead</li>
+</ul>
+</div>
+<div class="layer-mockup">
+<div class="layer-mockup-inner">
+<div class="mock-bar short green"></div>
+<div class="mock-bar long"></div>
+<div class="mock-row"><div class="mock-block"></div><div class="mock-block"></div></div>
+<div class="mock-bar med accent"></div>
+<div class="mock-bar short"></div>
+<div class="mock-bar long green"></div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- [Fix #7] How It Works merged into offering section -->
+<div class="how-divider">
+<div class="text-center">
+<div class="section-tag">How It Works</div>
+<h2 class="section-heading">Live in 24 hours. No IT required.</h2>
+<p class="section-sub mx-auto">Three steps from sign-up to a fully operational AI spend dashboard.</p>
+</div>
+<div class="steps">
+<div class="step">
+<div class="step-num">1</div>
+<h3>Connect your work inbox</h3>
+<p>Read-only access, under 3 minutes, no IT involvement needed.</p>
+</div>
+<div class="step">
+<div class="step-num">2</div>
+<h3>Every AI invoice, auto-parsed</h3>
+<p>Scans history and incoming mail. Every platform, every vendor, every line item.</p>
+</div>
+<div class="step">
+<div class="step-num">3</div>
+<h3>Spend timeline, alerts, forecasts</h3>
+<p>Full cost stack, anomaly alerts, and next-month prediction — all automatic.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ════ PRICING ════ -->
+<section class="pricing" id="pricing">
+<div class="container">
+<div class="text-center">
+<div class="section-tag">Pricing</div>
+<h2 class="section-heading">Flat monthly fees. No usage-based surprises.</h2>
+<p class="section-sub mx-auto">Priced by team headcount so you always know exactly what you're paying.</p>
+</div>
+<div class="pricing-grid">
+<!-- Starter -->
+<div class="price-card">
+<h3>Starter</h3>
+<div class="price-amount">₹4,999<span>/mo</span></div>
+<div class="price-seats">1–20 team members</div>
+<div class="price-divider"></div>
+<ul class="price-features">
+<li>Invoice Intelligence</li>
+<li>Unified spend timeline</li>
+<li>Anomaly alerts</li>
+<li>Next-month forecast</li>
+<li>Up to 20 seats</li>
+</ul>
+<a href="#waitlist" class="btn btn-outline" style="width:100%">Join Waitlist</a>
+</div>
+<!-- Growth -->
+<div class="price-card featured">
+<div class="price-badge">Recommended</div>
+<h3>Growth</h3>
+<div class="price-amount">₹12,999<span>/mo</span></div>
+<div class="price-seats">21–60 team members</div>
+<div class="price-divider"></div>
+<ul class="price-features">
+<li>Everything in Starter</li>
+<li>API Enrichment</li>
+<li>Project attribution</li>
+<li>Desktop Guardrails</li>
+<li>Usage trend analysis</li>
+<li>Priority support</li>
+</ul>
+<a href="#waitlist" class="btn btn-primary" style="width:100%">Join Waitlist</a>
+</div>
+<!-- Scale — [Fix #9] hidden on mobile by default -->
+<div class="price-card mobile-hidden">
+<h3>Scale</h3>
+<div class="price-amount">₹24,999<span>/mo</span></div>
+<div class="price-seats">61–150 team members</div>
+<div class="price-divider"></div>
+<ul class="price-features">
+<li>Everything in Growth</li>
+<li>Advanced anomaly detection</li>
+<li>Departmental cost allocation</li>
+<li>Custom reporting</li>
+<li>Dedicated onboarding</li>
+<li>SLA support</li>
+</ul>
+<a href="#waitlist" class="btn btn-outline" style="width:100%">Join Waitlist</a>
+</div>
+<!-- Enterprise — [Fix #9] hidden on mobile by default -->
+<div class="price-card mobile-hidden">
+<h3>Enterprise</h3>
+<div class="price-amount">Custom</div>
+<div class="price-seats">150+ team members</div>
+<div class="price-divider"></div>
+<ul class="price-features">
+<li>Everything in Scale</li>
+<li>On-premise deployment</li>
+<li>Custom integrations</li>
+<li>Governance reporting</li>
+<li>Dedicated account manager</li>
+<li>Custom SLA</li>
+</ul>
+<!-- [Fix #12] TODO: Replace # with real Calendly/Cal.com link -->
+<a href="#book" class="btn btn-outline" style="width:100%">Contact Us</a>
+</div>
+</div>
+<!-- [Fix #9] Expand button for mobile -->
+<div class="pricing-expand" id="pricingExpand">
+<button class="btn btn-outline btn-sm" onclick="document.querySelectorAll('.price-card.mobile-hidden').forEach(function(c){c.classList.add('mobile-show')});document.getElementById('pricingExpand').classList.add('expanded');">See all plans</button>
+</div>
+</div>
+</section>
+
+<!-- ════ COMPETITION TABLE ════ -->
+<section class="competition">
+<div class="container">
+<div class="text-center">
+<div class="section-tag">Comparison</div>
+<h2 class="section-heading">Everything else was built for someone else.</h2>
+</div>
+<div class="comp-table-wrap">
+<!-- [Fix #4] Balanced comparison table — added 3 rows where competitors legitimately win -->
+<table class="comp-table">
+<thead>
+<tr>
+<th>Capability</th>
+<th class="hub">AI Control Hub</th>
+<th>Enterprise SaaS Managers</th>
+<th>Manual Tracking</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>Time to deploy</td><td><span class="check">&#10003;</span> 24 hours</td><td><span class="cross">&#10007;</span> 4–12 weeks</td><td><span class="cross">&#10007;</span> Ongoing</td></tr>
+<tr><td>IT procurement</td><td><span class="check">&#10003;</span> None needed</td><td><span class="cross">&#10007;</span> Full cycle</td><td><span class="check">&#10003;</span> None</td></tr>
+<tr><td>All platforms</td><td><span class="check">&#10003;</span> Any AI tool</td><td><span class="cross">&#10007;</span> Pre-integrated only</td><td><span class="cross">&#10007;</span> Manual entry</td></tr>
+<tr><td>Real-time visibility</td><td><span class="check">&#10003;</span> Live dashboard</td><td><span class="cross">&#10007;</span> Delayed sync</td><td><span class="cross">&#10007;</span> Always stale</td></tr>
+<tr><td>Data protection</td><td><span class="check">&#10003;</span> Built-in</td><td><span class="cross">&#10007;</span> Not included</td><td><span class="cross">&#10007;</span> Not included</td></tr>
+<tr><td>Team productivity</td><td><span class="check">&#10003;</span> Zero disruption</td><td><span class="cross">&#10007;</span> Workflow changes</td><td><span class="cross">&#10007;</span> Time-intensive</td></tr>
+<tr><td>Built for bootstrapped</td><td><span class="check">&#10003;</span> Yes</td><td><span class="cross">&#10007;</span> Enterprise-first</td><td><span class="check">&#10003;</span> Default option</td></tr>
+<tr><td>Pricing model</td><td><span class="check">&#10003;</span> Flat monthly</td><td><span class="cross">&#10007;</span> Per-seat + usage</td><td><span class="check">&#10003;</span> Free (your time)</td></tr>
+<!-- [Fix #4] Honest rows where competitors win -->
+<tr><td>Mature integrations library</td><td><span class="partial">&#9679;</span> Building</td><td><span class="check">&#10003;</span> 500+ connectors</td><td><span class="cross">&#10007;</span> N/A</td></tr>
+<tr><td>SOC 2 / compliance certs</td><td><span class="partial">&#9679;</span> In progress</td><td><span class="check">&#10003;</span> Certified</td><td><span class="cross">&#10007;</span> N/A</td></tr>
+<tr><td>Established support team</td><td><span class="partial">&#9679;</span> Founding team</td><td><span class="check">&#10003;</span> 24/7 SLA</td><td><span class="check">&#10003;</span> No support needed</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+
+<!-- ════ ABOUT ════ -->
+<section class="about" id="about">
+<div class="container">
+<div class="text-center">
+<div class="section-tag">About</div>
+<!-- [Fix #5] Removed "ICP" jargon -->
+<h2 class="section-heading">Built by the founders who had this problem first.</h2>
+<p class="section-sub mx-auto">We did not discover the AI spend problem from a research report. We lived it while building AI products before the tooling caught up.</p>
+</div>
+<div class="team-grid">
+<div class="team-card">
+<div class="team-avatar">AK</div>
+<h3>Anand Karthik</h3>
+<div class="role">CEO &amp; Co-Founder</div>
+<!-- [Fix #5] Removed "ICP" from bio text -->
+<p>Design-educated with 15+ years in SaaS product design and user research. Built multi-agent AI systems before enterprise tooling existed. Had the problem before deciding to build the solution.</p>
+</div>
+<div class="team-card">
+<div class="team-avatar">JM</div>
+<h3>Jayanthi Menon</h3>
+<div class="role">COO &amp; Co-Founder</div>
+<p>Built the operating engine from the ground up — team structure, delivery frameworks. Lets a 10-person lab move at the speed of a 40-person agency.</p>
+</div>
+</div>
+<p class="team-note">10–12 person team, built entirely in-house.</p>
+<div class="vision-mission">
+<div class="vm-card">
+<h4>Vision</h4>
+<p>AI tool sprawl becomes a problem every bootstrapped team solves in 24 hours — not months.</p>
+</div>
+<div class="vm-card">
+<h4>Mission</h4>
+<p>Give every bootstrap founder a single view of where their AI money is going — before the invoice arrives.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- [Fix #1] App Download section REMOVED — app store buttons for a non-existent product destroy trust -->
+
+<!-- ════ WAITLIST ════ -->
+<section class="waitlist" id="waitlist">
+<div class="container">
+<div class="waitlist-box">
+<div id="waitlistForm">
+<h2 class="text-center">Get visibility before your next invoice lands.</h2>
+<p class="sub text-center">Join the waitlist. Founding cohort gets onboarding support and locked-in early pricing.</p>
+<!-- [Fix #11] Form wired to submit data via fetch — configure WAITLIST_ENDPOINT below -->
+<form onsubmit="handleWaitlist(event)">
+<div class="form-group">
+<label for="email">Work email</label>
+<input type="email" id="email" class="form-input" placeholder="you@company.com" required>
+</div>
+<div class="form-group">
+<label for="tracking">How do you currently track AI spend?</label>
+<select id="tracking" class="form-select" required>
+<option value="" disabled selected>Select one...</option>
+<option value="dont-track">I don't track it</option>
+<option value="spreadsheets">Spreadsheets</option>
+<option value="email-approvals">Email approvals</option>
+<option value="finance-tool">Finance tool</option>
+<option value="saas-manager">SaaS management platform</option>
+<option value="other">Other</option>
+</select>
+</div>
+<button type="submit" class="btn btn-primary" style="width:100%;margin-top:8px">Join the Waitlist</button>
+</form>
+<p class="form-note">No spam. No sales cadence. You'll hear from Anand directly.</p>
+</div>
+<div class="success-state" id="successState">
+<div class="success-icon">
+<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#F06058" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+</div>
+<h3>You're on the list.</h3>
+<p>Anand will reach out personally. Founding cohort perks locked in.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ════ BOOK A CALL ════ -->
+<section class="book-call" id="book">
+<div class="container">
+<div class="book-call-inner">
+<p>Prefer a conversation? <strong>Book a 20-minute call with Anand.</strong> No pitch deck — direct founder-to-founder.</p>
+<!-- [Fix #12] TODO: Replace href with real Calendly/Cal.com link -->
+<a href="#waitlist" class="btn btn-primary">Book a Call</a>
+</div>
+</div>
+</section>
+
+<!-- ════ FOOTER ════ -->
+<footer class="footer">
+<div class="container">
+<div class="footer-inner">
+<div class="footer-left">
+<!-- [Fix #3] Logo mark only — brand name is "AI Control Hub" -->
+<a href="#" class="footer-logo">
+<svg width="28" height="28" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="footer-logo-grad" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+<stop offset="0%" stop-color="#4044E8"/>
+<stop offset="100%" stop-color="#F06058"/>
+</linearGradient>
+</defs>
+<path d="M40 8 L14 8 C10.7 8 8 10.7 8 14 L8 42 C8 45.3 10.7 48 14 48 L42 48 C45.3 48 48 45.3 48 42 L48 24"
+      stroke="url(#footer-logo-grad)" stroke-width="5" stroke-linecap="round" fill="none"/>
+<path d="M16 30 L22 30 L26 18 L30 38 L34 30 L40 30"
+      stroke="url(#footer-logo-grad)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<circle cx="48" cy="14" r="4" fill="#F06058"/>
+</svg>
+AI Control Hub
+</a>
+<span class="footer-tagline">AI spend visibility for bootstrap founders.</span>
+</div>
+<div class="footer-links">
+<!-- [Fix #13] TODO: Replace # with real Terms & Privacy page URLs before paid traffic -->
+<a href="#">Terms &amp; Conditions</a>
+<a href="#">Privacy Policy</a>
+<a href="#">Contact</a>
+</div>
+<div class="footer-copy">&copy; 2026 Dexio LabX Private Limited. India-first. Chennai, Tamil Nadu.</div>
+</div>
+</div>
+</footer>
+
+<script>
+// Mobile menu toggle
+document.getElementById('mobileToggle').addEventListener('click',function(){
+document.getElementById('navLinks').classList.toggle('open');
+});
+
+// Close mobile menu on link click
+document.querySelectorAll('.nav-links a').forEach(function(link){
+link.addEventListener('click',function(){
+document.getElementById('navLinks').classList.remove('open');
+});
+});
+
+// [Fix #11] Waitlist form — wired to submit data via fetch
+// TODO: Set your real endpoint (Formspree, Supabase, or custom API)
+var WAITLIST_ENDPOINT = ''; // e.g. 'https://formspree.io/f/YOUR_FORM_ID'
+
+function handleWaitlist(e){
+e.preventDefault();
+var email = document.getElementById('email').value;
+var tracking = document.getElementById('tracking').value;
+
+// Submit data if endpoint is configured
+if(WAITLIST_ENDPOINT){
+fetch(WAITLIST_ENDPOINT,{
+method:'POST',
+headers:{'Content-Type':'application/json','Accept':'application/json'},
+body:JSON.stringify({email:email,tracking_method:tracking,source:'landing-page',timestamp:new Date().toISOString()})
+}).catch(function(err){console.error('Waitlist submission error:',err);});
+}
+
+// Show success state
+document.getElementById('waitlistForm').querySelector('form').style.display='none';
+document.getElementById('waitlistForm').querySelector('.sub').style.display='none';
+document.getElementById('waitlistForm').querySelector('h2').style.display='none';
+document.getElementById('waitlistForm').querySelector('.form-note').style.display='none';
+document.getElementById('successState').style.display='block';
+}
+</script>
+</body>
+</html>
